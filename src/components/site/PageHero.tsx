@@ -35,7 +35,7 @@ export function PageHero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[17%] z-[1] select-none"
+        className="pointer-events-none absolute inset-x-0 top-[17%] z-[1] hidden select-none md:block"
       >
         <div className="mx-auto w-full max-w-page overflow-hidden px-5 md:px-8">
           <span className="block whitespace-nowrap text-center font-display text-[8.6vw] font-bold leading-none tracking-[-0.04em] text-white/25 xl:text-[132px]">
@@ -43,7 +43,12 @@ export function PageHero({
           </span>
         </div>
       </div>
-      <div className="relative z-10 mx-auto w-full max-w-page px-5 pb-12 pt-32 md:px-8 md:pb-16">
+      <div className="relative z-10 mx-auto w-full max-w-page px-5 pb-10 pt-24 md:px-8 md:pb-16 md:pt-36">
+        <div aria-hidden="true" className="mb-4 overflow-hidden select-none md:hidden">
+          <span className="block whitespace-nowrap text-left font-display text-[9vw] font-bold leading-none tracking-[-0.04em] text-white/25">
+            {brandName}
+          </span>
+        </div>
         <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
           {badge}
         </span>

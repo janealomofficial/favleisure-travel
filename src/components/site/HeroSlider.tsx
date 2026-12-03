@@ -53,11 +53,11 @@ export function HeroSlider({
           <h1 className="font-display text-[40px] font-medium leading-[1.05] md:text-[72px]">
             Small group journeys shaped around how you travel.
           </h1>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/destinations" variant="light" size="lg">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button href="/destinations" variant="light" size="lg" className="w-full sm:w-auto">
               Explore destinations
             </Button>
-            <Button href="/tours" variant="outline" size="lg" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
+            <Button href="/tours" variant="outline" size="lg" className="w-full border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white sm:w-auto">
               Browse tours
             </Button>
           </div>
@@ -117,10 +117,10 @@ export function HeroSlider({
         );
       })}
 
-      {/* Oversized background watermark wordmark aligned to page container */}
+      {/* Oversized background watermark wordmark (tablet & desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[16%] z-[1] select-none md:top-[15%]"
+        className="pointer-events-none absolute inset-x-0 top-[15%] z-[1] hidden select-none md:block"
       >
         <div className="mx-auto w-full max-w-page overflow-hidden px-5 md:px-8">
           <span
@@ -138,8 +138,23 @@ export function HeroSlider({
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 mx-auto w-full max-w-page px-5 pb-12 pt-32 md:px-8 md:pb-16">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="relative z-10 mx-auto w-full max-w-page px-5 pb-10 pt-24 md:px-8 md:pb-16 md:pt-36">
+        {/* Mobile watermark kept cleanly above hero copy so it never overlaps */}
+        <div aria-hidden="true" className="mb-5 overflow-hidden select-none md:hidden">
+          <span
+            className="block whitespace-nowrap text-left font-display text-[9.4vw] font-bold leading-none tracking-[-0.04em] text-white/85"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(180deg, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.12) 95%)",
+              maskImage:
+                "linear-gradient(180deg, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.12) 95%)",
+            }}
+          >
+            {brandName}
+          </span>
+        </div>
+
+        <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end lg:gap-8">
           <motion.div
             key={current.id}
             initial={prefersReducedMotion || index === 0 ? false : { opacity: 0, y: 24 }}
@@ -150,17 +165,18 @@ export function HeroSlider({
             <p className="text-sm font-medium text-white/90">
               {current.place} · {current.region}
             </p>
-            <h1 className="mt-3 font-display text-[40px] font-medium leading-[1.05] tracking-tight text-white md:text-[72px]">
+            <h1 className="mt-2.5 font-display text-[36px] font-medium leading-[1.06] tracking-tight text-white sm:text-[44px] md:mt-3 md:text-[72px] md:leading-[1.05]">
               {current.headline}
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
+            <p className="mt-3.5 max-w-xl text-base leading-relaxed text-white/85 md:mt-4 md:text-lg">
               {current.subcopy}
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 href={`/destinations/${current.destination_slug}`}
                 variant="light"
                 size="lg"
+                className="w-full sm:w-auto"
               >
                 {current.cta_label || `Explore ${current.place}`}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -169,7 +185,7 @@ export function HeroSlider({
                 href="/tours"
                 variant="outline"
                 size="lg"
-                className="border-white/35 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20 hover:text-white"
+                className="w-full border-white/35 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20 hover:text-white sm:w-auto"
               >
                 View all tours
               </Button>
@@ -180,7 +196,7 @@ export function HeroSlider({
           {current.featured_tour_slug && (
             <Link
               href={`/tours/${current.featured_tour_slug}`}
-              className="group block w-full max-w-[300px] rounded-3xl border border-white/25 bg-ink/45 p-3.5 text-white shadow-float backdrop-blur-xl transition-transform duration-200 hover:-translate-y-0.5 lg:w-[300px]"
+              className="group block w-full rounded-3xl border border-white/25 bg-ink/45 p-3.5 text-white shadow-float backdrop-blur-xl transition-transform duration-200 hover:-translate-y-0.5 sm:max-w-[340px] lg:w-[300px]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-ink/40">
                 {current.featured_tour_image && (
